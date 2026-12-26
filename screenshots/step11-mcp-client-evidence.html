@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>PolicyLens MCP — official SDK client verification</title>
+<style>
+body { margin:0; background:#0d1117; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.wrap { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+h1 { color:#e6edf3; font-size:19px; margin: 4px 0 2px; }
+.sub { color:#8b949e; font-size:13px; margin-bottom:14px; }
+pre { background:#010409; border:1px solid #30363d; border-radius:8px; padding:16px 18px;
+       color:#c9d1d9; font-size:12.5px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+.ok { color:#3fb950; font-weight:bold; }
+</style></head><body><div class="wrap">
+<h1>PolicyLens AI — MCP Server Verification</h1>
+<div class="sub">Official MCP Python SDK client (mcp 1.30.0) · Streamable HTTP http://127.0.0.1:8001/mcp · Bearer JWT · real backend data</div>
+<pre>=== PolicyLens MCP client verification (official SDK, Streamable HTTP) ===
+MCP endpoint: http://127.0.0.1:8001/mcp
+Registered eval user: mcp11-9f21499b@example.com
+Uploaded fixture -&gt; document afa32e33-5272-421e-b600-71761a164946; analysis running...
+Analysis completed: db211f78-056b-4435-b7f3-8b73e00ccb92
+Sample finding id: f18c3675-4f13-4164-9ce2-6e999e738380
+
+-- list_tools: 8 tools
+   * get_policy_summary  params=[&#x27;document_id&#x27;]
+   * get_policy_findings  params=[&#x27;document_id&#x27;, &#x27;category&#x27;]
+   * get_policy_evidence  params=[&#x27;document_id&#x27;, &#x27;clause_id&#x27;, &#x27;finding_id&#x27;]
+   * get_questions_to_ask  params=[&#x27;document_id&#x27;]
+   * get_policy_report  params=[&#x27;report_id&#x27;]
+   * generate_policy_report  params=[&#x27;document_id&#x27;, &#x27;analysis_id&#x27;, &#x27;report_type&#x27;, &#x27;force_new_version&#x27;]
+   * send_policy_report_email  params=[&#x27;report_id&#x27;, &#x27;recipient_email&#x27;, &#x27;subject&#x27;, &#x27;message&#x27;]
+   * send_policy_report_whatsapp  params=[&#x27;report_id&#x27;, &#x27;recipient_phone&#x27;, &#x27;message&#x27;]
+
+-- policy summary: get_policy_summary({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;})
+   success=True tool=get_policy_summary
+   data[:300]={&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;document_name&quot;: &quot;step8-policy.pdf&quot;, &quot;analysis_id&quot;: &quot;db211f78-056b-4435-b7f3-8b73e00ccb92&quot;, &quot;analysis_status&quot;: {&quot;analysis&quot;: &quot;completed&quot;, &quot;extraction&quot;: &quot;completed&quot;, &quot;ml&quot;: &quot;completed&quot;, &quot;hybrid&quot;: &quot;completed&quot;}, &quot;overview&quot;: {&quot;insurer&quot;: &quot;SampleCare I
+
+-- findings (all groups): get_policy_findings({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;})
+   success=True tool=get_policy_findings
+   data[:300]={&quot;pros&quot;: [{&quot;title&quot;: &quot;Coverage stated in policy&quot;, &quot;explanation&quot;: &quot;The policy clause states coverage.&quot;, &quot;importance&quot;: &quot;Having this cover stated in the policy means eligible expenses of this kind can be claimed when the stated conditions are met. Note: this policy also contains restrictions/conditions 
+
+-- findings filtered: get_policy_findings({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;category&quot;: &quot;waiting_periods&quot;})
+   success=True tool=get_policy_findings
+   data[:300]={&quot;waiting_periods&quot;: [{&quot;title&quot;: &quot;Initial waiting period&quot;, &quot;explanation&quot;: &quot;The policy states a waiting period of 30 days.&quot;, &quot;importance&quot;: &quot;During this period, the policy generally does not pay for the affected treatment. If treatment is needed during the waiting period, costs may fall on you unless an
+
+-- evidence by finding: get_policy_evidence({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;finding_id&quot;: &quot;f18c3675-4f13-4164-9ce2-6e999e738380&quot;})
+   success=True tool=get_policy_evidence
+   data[:300]={&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;analysis_id&quot;: &quot;db211f78-056b-4435-b7f3-8b73e00ccb92&quot;, &quot;source&quot;: &quot;finding&quot;, &quot;finding_id&quot;: &quot;f18c3675-4f13-4164-9ce2-6e999e738380&quot;, &quot;clause_id&quot;: &quot;e06a30a8-7f67-4af9-979c-f609479eb41f&quot;, &quot;original_text&quot;: &quot;8. The insured must intimate a claim within
+
+-- questions to ask: get_questions_to_ask({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;})
+   success=True tool=get_questions_to_ask
+   data[:300]={&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;analysis_id&quot;: &quot;db211f78-056b-4435-b7f3-8b73e00ccb92&quot;, &quot;questions&quot;: [{&quot;title&quot;: &quot;What exactly must be submitted, and by when, for a claim to be payable under this condition?&quot;, &quot;explanation&quot;: &quot;What exactly must be submitted, and by when, for a cl
+
+-- generate report: generate_policy_report({&quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;report_type&quot;: &quot;full&quot;})
+   success=True tool=generate_policy_report
+   data[:300]={&quot;report_id&quot;: &quot;917ce30f-a10f-4dd0-a218-623ece3823fb&quot;, &quot;document_id&quot;: &quot;afa32e33-5272-421e-b600-71761a164946&quot;, &quot;analysis_id&quot;: &quot;db211f78-056b-4435-b7f3-8b73e00ccb92&quot;, &quot;report_type&quot;: &quot;full&quot;, &quot;version&quot;: 1, &quot;status&quot;: &quot;pending&quot;, &quot;language&quot;: &quot;en&quot;, &quot;error_message&quot;: null, &quot;file_size_bytes&quot;: null, &quot;is_stale&quot;: 
+
+-- poll get_policy_report until ready: status=ready download_reference=/api/v1/reports/917ce30f-a10f-4dd0-a218-623ece3823fb/download
+
+-- delivery contract (email): send_policy_report_email({&quot;report_id&quot;: &quot;917ce30f-a10f-4dd0-a218-623ece3823fb&quot;, &quot;recipient_email&quot;: &quot;person@example.com&quot;, &quot;subject&quot;: &quot;You)
+   success=False tool=send_policy_report_email
+   error_code=delivery_not_configured retryable=False
+   message=Delivery is not configured yet (arrives in Step 12/13). Nothing was sent. Delivery will require your explicit confirmation before anything is sent.
+
+-- delivery contract (whatsapp): send_policy_report_whatsapp({&quot;report_id&quot;: &quot;917ce30f-a10f-4dd0-a218-623ece3823fb&quot;, &quot;recipient_phone&quot;: &quot;+919999999999&quot;})
+   success=False tool=send_policy_report_whatsapp
+   error_code=delivery_not_configured retryable=False
+   message=Delivery is not configured yet (arrives in Step 12/13). Nothing was sent. Delivery will require your explicit confirmation before anything is sent.
+
+-- cross-user get_policy_summary: success=False error_code=resource_not_found
+
+ALL MCP CLIENT CHECKS PASSED
+</pre>
+</div></body></html>

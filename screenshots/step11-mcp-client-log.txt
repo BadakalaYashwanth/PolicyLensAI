@@ -1,0 +1,56 @@
+=== PolicyLens MCP client verification (official SDK, Streamable HTTP) ===
+MCP endpoint: http://127.0.0.1:8001/mcp
+Registered eval user: mcp11-9f21499b@example.com
+Uploaded fixture -> document afa32e33-5272-421e-b600-71761a164946; analysis running...
+Analysis completed: db211f78-056b-4435-b7f3-8b73e00ccb92
+Sample finding id: f18c3675-4f13-4164-9ce2-6e999e738380
+
+-- list_tools: 8 tools
+   * get_policy_summary  params=['document_id']
+   * get_policy_findings  params=['document_id', 'category']
+   * get_policy_evidence  params=['document_id', 'clause_id', 'finding_id']
+   * get_questions_to_ask  params=['document_id']
+   * get_policy_report  params=['report_id']
+   * generate_policy_report  params=['document_id', 'analysis_id', 'report_type', 'force_new_version']
+   * send_policy_report_email  params=['report_id', 'recipient_email', 'subject', 'message']
+   * send_policy_report_whatsapp  params=['report_id', 'recipient_phone', 'message']
+
+-- policy summary: get_policy_summary({"document_id": "afa32e33-5272-421e-b600-71761a164946"})
+   success=True tool=get_policy_summary
+   data[:300]={"document_id": "afa32e33-5272-421e-b600-71761a164946", "document_name": "step8-policy.pdf", "analysis_id": "db211f78-056b-4435-b7f3-8b73e00ccb92", "analysis_status": {"analysis": "completed", "extraction": "completed", "ml": "completed", "hybrid": "completed"}, "overview": {"insurer": "SampleCare I
+
+-- findings (all groups): get_policy_findings({"document_id": "afa32e33-5272-421e-b600-71761a164946"})
+   success=True tool=get_policy_findings
+   data[:300]={"pros": [{"title": "Coverage stated in policy", "explanation": "The policy clause states coverage.", "importance": "Having this cover stated in the policy means eligible expenses of this kind can be claimed when the stated conditions are met. Note: this policy also contains restrictions/conditions 
+
+-- findings filtered: get_policy_findings({"document_id": "afa32e33-5272-421e-b600-71761a164946", "category": "waiting_periods"})
+   success=True tool=get_policy_findings
+   data[:300]={"waiting_periods": [{"title": "Initial waiting period", "explanation": "The policy states a waiting period of 30 days.", "importance": "During this period, the policy generally does not pay for the affected treatment. If treatment is needed during the waiting period, costs may fall on you unless an
+
+-- evidence by finding: get_policy_evidence({"document_id": "afa32e33-5272-421e-b600-71761a164946", "finding_id": "f18c3675-4f13-4164-9ce2-6e999e738380"})
+   success=True tool=get_policy_evidence
+   data[:300]={"document_id": "afa32e33-5272-421e-b600-71761a164946", "analysis_id": "db211f78-056b-4435-b7f3-8b73e00ccb92", "source": "finding", "finding_id": "f18c3675-4f13-4164-9ce2-6e999e738380", "clause_id": "e06a30a8-7f67-4af9-979c-f609479eb41f", "original_text": "8. The insured must intimate a claim within
+
+-- questions to ask: get_questions_to_ask({"document_id": "afa32e33-5272-421e-b600-71761a164946"})
+   success=True tool=get_questions_to_ask
+   data[:300]={"document_id": "afa32e33-5272-421e-b600-71761a164946", "analysis_id": "db211f78-056b-4435-b7f3-8b73e00ccb92", "questions": [{"title": "What exactly must be submitted, and by when, for a claim to be payable under this condition?", "explanation": "What exactly must be submitted, and by when, for a cl
+
+-- generate report: generate_policy_report({"document_id": "afa32e33-5272-421e-b600-71761a164946", "report_type": "full"})
+   success=True tool=generate_policy_report
+   data[:300]={"report_id": "917ce30f-a10f-4dd0-a218-623ece3823fb", "document_id": "afa32e33-5272-421e-b600-71761a164946", "analysis_id": "db211f78-056b-4435-b7f3-8b73e00ccb92", "report_type": "full", "version": 1, "status": "pending", "language": "en", "error_message": null, "file_size_bytes": null, "is_stale": 
+
+-- poll get_policy_report until ready: status=ready download_reference=/api/v1/reports/917ce30f-a10f-4dd0-a218-623ece3823fb/download
+
+-- delivery contract (email): send_policy_report_email({"report_id": "917ce30f-a10f-4dd0-a218-623ece3823fb", "recipient_email": "person@example.com", "subject": "You)
+   success=False tool=send_policy_report_email
+   error_code=delivery_not_configured retryable=False
+   message=Delivery is not configured yet (arrives in Step 12/13). Nothing was sent. Delivery will require your explicit confirmation before anything is sent.
+
+-- delivery contract (whatsapp): send_policy_report_whatsapp({"report_id": "917ce30f-a10f-4dd0-a218-623ece3823fb", "recipient_phone": "+919999999999"})
+   success=False tool=send_policy_report_whatsapp
+   error_code=delivery_not_configured retryable=False
+   message=Delivery is not configured yet (arrives in Step 12/13). Nothing was sent. Delivery will require your explicit confirmation before anything is sent.
+
+-- cross-user get_policy_summary: success=False error_code=resource_not_found
+
+ALL MCP CLIENT CHECKS PASSED

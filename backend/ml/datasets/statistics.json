@@ -1,0 +1,78 @@
+{
+  "total_records": 838,
+  "split_sizes": {
+    "train": 489,
+    "validation": 108,
+    "test": 241
+  },
+  "source_documents": [
+    "synthetic-doc-01",
+    "synthetic-doc-02",
+    "synthetic-doc-03",
+    "synthetic-doc-04",
+    "synthetic-doc-05",
+    "synthetic-doc-06",
+    "synthetic-doc-07",
+    "synthetic-doc-08",
+    "synthetic-doc-09",
+    "synthetic-doc-10",
+    "synthetic-doc-11",
+    "synthetic-doc-12",
+    "synthetic-doc-13",
+    "synthetic-doc-14"
+  ],
+  "source_documents_per_split": {
+    "train": [
+      "synthetic-doc-01",
+      "synthetic-doc-02",
+      "synthetic-doc-03",
+      "synthetic-doc-04",
+      "synthetic-doc-05",
+      "synthetic-doc-06",
+      "synthetic-doc-07",
+      "synthetic-doc-08",
+      "synthetic-doc-09"
+    ],
+    "validation": [
+      "synthetic-doc-10",
+      "synthetic-doc-11"
+    ],
+    "test": [
+      "synthetic-doc-12",
+      "synthetic-doc-13",
+      "synthetic-doc-14"
+    ]
+  },
+  "records_per_label": {
+    "benefit": 55,
+    "cancellation": 50,
+    "claim_condition": 62,
+    "co_payment": 52,
+    "coverage": 127,
+    "deductible": 46,
+    "definition": 66,
+    "exclusion": 86,
+    "limitation": 46,
+    "other": 39,
+    "premium": 60,
+    "renewal": 41,
+    "room_rent_limit": 53,
+    "sub_limit": 71,
+    "waiting_period": 74
+  },
+  "entity_counts": {
+    "AGE": 13,
+    "CLAIM_DEADLINE": 35,
+    "COVERAGE_LIMIT": 60,
+    "DEDUCTIBLE": 46,
+    "DISEASE": 62,
+    "DURATION": 56,
+    "MONEY": 166,
+    "PERCENTAGE": 55,
+    "WAITING_PERIOD": 59
+  },
+  "total_entities": 552,
+  "duplicate_texts": 0,
+  "validation_errors": [],
+  "valid": true
+}

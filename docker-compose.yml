@@ -1,0 +1,38 @@
+# PolicyLens AI — backend + PostgreSQL (production-path infrastructure)
+# Usage: docker compose up --build
+# The frontend is deployed separately (Vercel, Step 16). Set strong secrets
+# in a .env file next to this compose file before any real deployment.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-policylens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-policylens_dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-policylens} -d ${POSTGRES_DB:-policylens_dev}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-policylens}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-policylens_dev}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+      MAX_UPLOAD_MB: "10"
+      STORAGE_ROOT: /app/storage/private
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    volumes:
+      - storage:/app/storage/private
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
+  storage:

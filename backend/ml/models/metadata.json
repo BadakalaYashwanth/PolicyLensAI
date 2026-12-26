@@ -1,0 +1,305 @@
+{
+  "model_name": "insurance-clause-classifier",
+  "model_version": "1.0.0",
+  "architecture": "logreg",
+  "candidates_evaluated": {
+    "logreg": {
+      "macro_f1_validation": 0.9895,
+      "micro_f1_validation": 0.9918
+    },
+    "linearsvc": {
+      "macro_f1_validation": 0.9895,
+      "micro_f1_validation": 0.9918
+    }
+  },
+  "training_dataset_version": "1.0.0",
+  "training_date": "2026-12-25T16:35:33.705988+00:00",
+  "label_schema_version": "1.0.0",
+  "labels": [
+    "coverage",
+    "exclusion",
+    "waiting_period",
+    "benefit",
+    "co_payment",
+    "deductible",
+    "room_rent_limit",
+    "sub_limit",
+    "claim_condition",
+    "definition",
+    "renewal",
+    "cancellation",
+    "premium",
+    "limitation",
+    "other"
+  ],
+  "review_threshold": 0.3,
+  "threshold_basis": "lowest threshold (0.30-0.90 sweep) with >=0.85 top-1 accuracy on retained validation predictions; fallback 0.5",
+  "validation_calibration_ece_top_label": 0.0248,
+  "test_evaluation": {
+    "per_class": {
+      "coverage": {
+        "precision": 1.0,
+        "recall": 0.8065,
+        "f1": 0.8929,
+        "support": 31,
+        "confusion": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 6,
+          "tn": 210
+        }
+      },
+      "exclusion": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "support": 24,
+        "confusion": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 3,
+          "tn": 217
+        }
+      },
+      "waiting_period": {
+        "precision": 1.0,
+        "recall": 0.8095,
+        "f1": 0.8947,
+        "support": 21,
+        "confusion": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 4,
+          "tn": 220
+        }
+      },
+      "benefit": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "support": 10,
+        "confusion": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "tn": 231
+        }
+      },
+      "co_payment": {
+        "precision": 1.0,
+        "recall": 0.6875,
+        "f1": 0.8148,
+        "support": 16,
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 5,
+          "tn": 225
+        }
+      },
+      "deductible": {
+        "precision": 1.0,
+        "recall": 0.6471,
+        "f1": 0.7857,
+        "support": 17,
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 6,
+          "tn": 224
+        }
+      },
+      "room_rent_limit": {
+        "precision": 1.0,
+        "recall": 0.6471,
+        "f1": 0.7857,
+        "support": 17,
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 6,
+          "tn": 224
+        }
+      },
+      "sub_limit": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "support": 20,
+        "confusion": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 6,
+          "tn": 221
+        }
+      },
+      "claim_condition": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "support": 18,
+        "confusion": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 6,
+          "tn": 223
+        }
+      },
+      "definition": {
+        "precision": 1.0,
+        "recall": 0.6471,
+        "f1": 0.7857,
+        "support": 17,
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 6,
+          "tn": 224
+        }
+      },
+      "renewal": {
+        "precision": 1.0,
+        "recall": 0.7857,
+        "f1": 0.88,
+        "support": 14,
+        "confusion": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 3,
+          "tn": 227
+        }
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 14,
+        "confusion": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227
+        }
+      },
+      "premium": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 17,
+        "confusion": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "tn": 224
+        }
+      },
+      "limitation": {
+        "precision": 1.0,
+        "recall": 0.9231,
+        "f1": 0.96,
+        "support": 13,
+        "confusion": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 1,
+          "tn": 228
+        }
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "support": 10,
+        "confusion": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "tn": 231
+        }
+      }
+    },
+    "macro_f1": 0.8669,
+    "micro_f1": 0.8739,
+    "samples_f1": 0.7593,
+    "critical_labels_f1": {
+      "exclusion": 0.9333,
+      "waiting_period": 0.8947,
+      "co_payment": 0.8148,
+      "deductible": 0.7857,
+      "coverage": 0.8929
+    }
+  },
+  "entity_evaluation_test": {
+    "overall": {
+      "precision": 0.7469,
+      "recall": 0.7423,
+      "f1": 0.7446
+    },
+    "per_type": {
+      "AGE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CLAIM_DEADLINE": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "COVERAGE_LIMIT": {
+        "precision": 0.5,
+        "recall": 0.6875,
+        "f1": 0.5789
+      },
+      "DEDUCTIBLE": {
+        "precision": 0.8333,
+        "recall": 0.5882,
+        "f1": 0.6897
+      },
+      "DISEASE": {
+        "precision": 0.8947,
+        "recall": 1.0,
+        "f1": 0.9444
+      },
+      "DURATION": {
+        "precision": 1.0,
+        "recall": 0.7857,
+        "f1": 0.88
+      },
+      "MONEY": {
+        "precision": 0.5577,
+        "recall": 0.5472,
+        "f1": 0.5524
+      },
+      "PERCENTAGE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WAITING_PERIOD": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      }
+    },
+    "exact_span_match_rate": 0.8098,
+    "tp": 121,
+    "fp": 41,
+    "fn": 42
+  },
+  "dataset_sizes": {
+    "train": 489,
+    "validation": 108,
+    "test": 241
+  },
+  "artifact": "insurance-clause-classifier_v1.0.0.pkl",
+  "dependencies": {
+    "scikit-learn": "1.10.0"
+  },
+  "known_limitations": [
+    "Trained only on hand-authored fictional synthetic clauses; real-world policy wording will differ.",
+    "Probabilities are ranking scores, not verified correctness; low-confidence predictions route to human review.",
+    "Transformer models not evaluated in Step 5 (small templated dataset; multi-GB torch footprint).",
+    "Entity extraction is deterministic regex/context rules, not learned NER."
+  ]
+}
