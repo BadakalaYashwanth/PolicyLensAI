@@ -7,6 +7,10 @@ from app.database.models.analysis_conflict import AnalysisConflict
 from app.database.models.clause_prediction import ClausePrediction
 from app.database.models.analysis_job import AnalysisJob
 from app.database.models.document import Document
+from app.database.models.document_categorization import (
+    DocumentCategorization,
+    DocumentCluster,
+)
 from app.database.models.email_delivery import (
     EmailConfirmation,
     EmailDelivery,
@@ -33,6 +37,8 @@ from app.database.models.whatsapp_delivery import (
 __all__ = [
     "User",
     "Document",
+    "DocumentCategorization",
+    "DocumentCluster",
     "Analysis",
     "AnalysisJob",
     "AnalysisFinding",

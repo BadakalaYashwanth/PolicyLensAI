@@ -6,13 +6,18 @@ test database/storage. Each test run starts from a clean database file.
 
 import os
 import shutil
+import tempfile
 from contextlib import asynccontextmanager
 import uuid
 
-os.environ["DATABASE_URL"] = "sqlite+aiosqlite:////tmp/pl_step3_test.db"
+_TMP_DIR = tempfile.gettempdir()
+_TEST_DB_PATH = os.path.join(_TMP_DIR, "pl_step3_test.db")
+_TEST_STORAGE_DIR = os.path.join(_TMP_DIR, "pl_step3_storage")
+
+os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_TEST_DB_PATH.replace(os.sep, '/')}"
 os.environ["JWT_SECRET"] = "test-secret-for-step3-only"
 os.environ["AUTH_RATE_LIMIT"] = "1000"
-os.environ["STORAGE_ROOT"] = "/tmp/pl_step3_storage"
+os.environ["STORAGE_ROOT"] = _TEST_STORAGE_DIR
 os.environ["MAX_UPLOAD_MB"] = "10"
 
 import pytest  # noqa: E402
@@ -26,15 +31,15 @@ from app.main import app  # noqa: E402
 
 @pytest_asyncio.fixture(scope="session", autouse=True)
 async def prepare_database():
-    db_path = "/tmp/pl_step3_test.db"
+    db_path = _TEST_DB_PATH
     if os.path.exists(db_path):
         os.remove(db_path)
-    shutil.rmtree("/tmp/pl_step3_storage", ignore_errors=True)
+    shutil.rmtree(_TEST_STORAGE_DIR, ignore_errors=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield
     await engine.dispose()
-    shutil.rmtree("/tmp/pl_step3_storage", ignore_errors=True)
+    shutil.rmtree(_TEST_STORAGE_DIR, ignore_errors=True)
 
 
 @pytest_asyncio.fixture
